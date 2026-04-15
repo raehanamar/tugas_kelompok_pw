@@ -1,0 +1,1196 @@
+/* --- BASE RESET & FONT --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  background-color: #0f172a; /* Warna default */
+  color: #f8fafc;
+  overflow-x: hidden;
+  transition: background-color 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- TEXTURE NOISE (Premium Feel) --- */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
+
+/* --- GLASSMORPHISM NAVBAR --- */
+.glass-nav {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 30px;
+  border-radius: 100px;
+  z-index: 1000;
+  text-align: center;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  animation: navGlow 8s ease-in-out infinite;
+}
+
+.year-display {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.progress-container {
+  width: 100px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 8px auto 0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #fff;
+  transition: width 0.1s ease-out;
+}
+
+/* --- CENTER TIMELINE LINE --- */
+.center-line {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent
+  );
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  animation: linePulse 8s ease-in-out infinite;
+}
+
+/* --- STRUCTURE --- */
+.era {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  padding: 0 5%;
+  margin-left: calc(50% - 50vw);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.era::before,
+.era::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.era::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), transparent);
+}
+
+.era::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.92), transparent);
+}
+
+#era-modern {
+  background:
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)),
+    url("https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1400&q=80");
+}
+#era-industrial {
+  background:
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.32), rgba(10, 10, 10, 0.32)),
+    url("foto/industri.png");
+}
+#era-exploration {
+  background:
+    linear-gradient(to bottom, rgba(6, 36, 61, 0.72), rgba(6, 36, 61, 0.72)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80");
+}
+#era-kingdom {
+  background:
+    linear-gradient(to bottom, rgba(8, 20, 31, 0.72), rgba(8, 20, 31, 0.72)),
+    url("foto/kerajaan.png");
+}
+
+#era-prehistoric {
+  background:
+    linear-gradient(to bottom, rgba(34, 15, 5, 0.72), rgba(34, 15, 5, 0.72)),
+    url("foto/api.png");
+}
+#era-dinosaur {
+  background:
+    linear-gradient(to bottom, rgba(2, 35, 24, 0.72), rgba(2, 35, 24, 0.72)),
+    url("foto/dinosaurus.png");
+}
+
+#era-extinction {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
+    url("https://images.unsplash.com/photo-1559121635-4d3c20f0d578?auto=format&fit=crop&w=1400&q=80");
+}
+#era-early-earth {
+  background:
+    linear-gradient(to bottom, rgba(30, 5, 2, 0.65), rgba(25, 2, 0, 0.7)),
+    url("https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80");
+}
+#era-space {
+  background:
+    linear-gradient(to bottom, rgba(2, 6, 23, 0.8), rgba(2, 6, 23, 0.8)),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=80");
+}
+
+/* --- TYPOGRAPHY --- */
+.content {
+  max-width: 600px;
+  z-index: 10;
+  position: relative;
+}
+#era-early-earth .content {
+  top: -120px;
+}
+.center-align {
+  text-align: center;
+}
+.left-align {
+  text-align: left;
+  margin-right: auto;
+  padding-left: 10%;
+}
+.right-align {
+  text-align: right;
+  margin-left: auto;
+  padding-right: 10%;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.desc {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+/* --- ATMOSPHERIC LIGHTING (Background Glows) --- */
+.atmosphere {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+.glow-blue {
+  background: #3b82f6;
+  top: 20%;
+  left: 20%;
+}
+.glow-orange {
+  background: #f97316;
+  bottom: 10%;
+  right: 10%;
+}
+.glow-cyan {
+  background: #06b6d4;
+  top: 30%;
+  left: 50%;
+}
+.glow-green {
+  background: #22c55e;
+  bottom: 20%;
+  right: 30%;
+}
+.glow-red {
+  background: #ef4444;
+  top: 40%;
+  left: 10%;
+}
+.glow-jungle {
+  background: #10b981;
+  top: 10%;
+  right: 20%;
+}
+.glow-magma {
+  background: #dc2626;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  opacity: 0.3;
+}
+
+/* --- SILHOUETTE ART (Mengubah Emoji menjadi siluet artistik gelap) --- */
+.art-container {
+  position: absolute;
+  bottom: 15%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.silhouette {
+  font-size: 8rem;
+  color: #ffffff;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35));
+  opacity: 0.95;
+  position: absolute;
+}
+
+/* Specific Positions */
+.skyline {
+  font-size: 12rem;
+  bottom: -20px;
+  opacity: 0.4;
+  text-shadow: 0 0 0 #1e293b;
+  animation: glow 3s ease-in-out infinite;
+}
+.plane {
+  font-size: 4rem;
+  position: absolute;
+  top: -180px;
+  left: -20vw;
+  z-index: 20;
+  animation: flyReal 12s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7));
+}
+.plane::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  top: 42%;
+  width: 140px;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.05)
+  );
+  filter: blur(2px);
+  opacity: 0.8;
+  border-radius: 999px;
+  transform: translateX(-50%) rotate(-6deg);
+}
+.ai {
+  left: 15%;
+  bottom: 25%;
+  font-size: 6rem;
+  animation: aiGlow 4s ease-in-out infinite;
+}
+.building1 {
+  left: 20%;
+  bottom: -10px;
+  font-size: 8rem;
+  animation: lightBlink 2s ease-in-out infinite;
+}
+.building2 {
+  right: 25%;
+  bottom: -15px;
+  font-size: 9rem;
+  animation: lightBlink 3s ease-in-out infinite 1s;
+}
+.plane2 {
+  font-size: 3rem;
+  top: 30%;
+  left: -5%;
+  animation: flyAcross 15s linear infinite !important;
+}
+.factory {
+  font-size: 12rem;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  animation:
+    glow 4s ease-in-out infinite,
+    factoryPulse 6s ease-in-out infinite;
+}
+.worker {
+  right: 15%;
+  bottom: 5%;
+  font-size: 5rem;
+  animation: bob 3.8s ease-in-out infinite;
+}
+.gear {
+  left: 62%;
+  bottom: 35%;
+  font-size: 4rem;
+  opacity: 0.9;
+  animation: gearSpin 8s linear infinite;
+}
+.train {
+  left: -10%;
+  bottom: 10px;
+  font-size: 6rem;
+  animation: moveRight 18s linear infinite !important;
+}
+.ship {
+  font-size: 10rem;
+  top: -150px;
+  animation: wave 4s ease-in-out infinite !important;
+}
+.horse {
+  right: 20%;
+  bottom: 20px;
+  font-size: 5rem;
+  animation: stomp-anim 2.4s ease-in-out infinite !important;
+}
+.caveman {
+  right: 30%;
+  bottom: 10px;
+  font-size: 6rem;
+  animation: idle 3s ease-in-out infinite !important;
+}
+
+.fire {
+  animation: flicker 0.22s ease-in-out infinite alternate !important;
+  font-size: 6.8rem;
+  bottom: 80px;
+  filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.8));
+}
+.trex {
+  position: absolute;
+  left: 5%;
+  bottom: -10px;
+  font-size: 13rem;
+  z-index: 2;
+  transform: rotate(-2deg);
+  animation: dinoWalk 4s ease-in-out infinite;
+}
+.ptero {
+  position: absolute;
+  right: 5%;
+  bottom: 20px;
+  font-size: 8rem;
+  z-index: 2;
+  transform: rotate(2deg);
+  animation: dinoFloat 5s ease-in-out infinite;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes flyReal {
+  0% {
+    transform: translateX(0) translateY(0) rotate(5deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  30% {
+    transform: translateX(40vw) translateY(-20px) rotate(2deg);
+  }
+
+  50% {
+    transform: translateX(70vw) translateY(10px) rotate(-2deg);
+  }
+
+  80% {
+    transform: translateX(110vw) translateY(-10px) rotate(-5deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(130vw) translateY(0) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dinoWalk {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(20px) rotate(1deg);
+  }
+}
+@keyframes dinoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(-2deg);
+  }
+}
+
+@keyframes aiGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(59, 130, 246, 1));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+@keyframes moveRight {
+  from {
+    transform: translateX(-50vw);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes stomp-anim {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes navGlow {
+  0%,
+  100% {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 10px 45px rgba(250, 204, 21, 0.16);
+  }
+}
+
+@keyframes linePulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Building lights animation */
+@keyframes lightBlink {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Wave animation */
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-8px) rotate(2deg);
+  }
+}
+
+/* River flow animation */
+@keyframes flow {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+}
+
+/* Glowing effect */
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(250, 204, 21, 0.8));
+  }
+}
+
+/* Spin animation for planets */
+@keyframes spin360 {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Orbit animation */
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(120px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg);
+  }
+}
+
+/* Flicker animation untuk api */
+@keyframes flicker {
+  0%,
+  100% {
+    text-shadow:
+      0 0 20px #f97316,
+      0 0 40px #f97316,
+      0 0 60px #fbbf24;
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    text-shadow:
+      0 0 15px #f97316,
+      0 0 30px #fbbf24,
+      0 0 50px #fde047;
+    transform: scale(1.05) rotate(-1deg);
+  }
+  50% {
+    text-shadow:
+      0 0 25px #ea580c,
+      0 0 45px #f59e0b,
+      0 0 65px #facc15;
+    transform: scale(0.98) rotate(1deg);
+  }
+  75% {
+    text-shadow:
+      0 0 18px #dc2626,
+      0 0 35px #f97316,
+      0 0 55px #fbbf24;
+    transform: scale(1.02) rotate(-0.5deg);
+  }
+}
+
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+.bobbing {
+  animation: bob 4s ease-in-out infinite;
+}
+.idle {
+  animation: float 4s ease-in-out infinite;
+}
+.moving-right {
+  animation: moveRight 15s linear infinite;
+}
+.stomp {
+  animation: stomp-anim 3s cubic-bezier(0.8, 0, 0.2, 1) infinite;
+}
+.pulse-fast {
+  animation: pulse 0.5s alternate infinite;
+}
+
+.smoke-stack {
+  position: absolute;
+  left: 60%;
+  bottom: 6%;
+  width: 24px;
+  height: 110px;
+  background: linear-gradient(
+    to top,
+    rgba(75, 75, 75, 0.95),
+    rgba(148, 163, 184, 0.75)
+  );
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(0, 0, 0, 0.18);
+  animation: stackSway 8s ease-in-out infinite;
+}
+.smoke-puff {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(229, 231, 235, 0.9),
+    rgba(148, 163, 184, 0.35) 45%,
+    transparent 70%
+  );
+  filter: blur(2.5px);
+  opacity: 0.8;
+  animation: smokeRise 4.8s ease-in-out infinite;
+}
+.puff1 {
+  left: -10px;
+  bottom: 70px;
+  width: 22px;
+  height: 22px;
+  animation-delay: 0s;
+}
+.puff2 {
+  left: -12px;
+  bottom: 42px;
+  width: 24px;
+  height: 24px;
+  animation-delay: 0.8s;
+}
+.puff3 {
+  left: 2px;
+  bottom: 12px;
+  width: 18px;
+  height: 18px;
+  animation-delay: 1.6s;
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.75;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: translateY(-56px) translateX(10px) scale(1.3);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-96px) translateX(20px) scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes factoryPulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.03) rotate(-0.5deg);
+  }
+}
+
+@keyframes gearSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stackSway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+/* Element Khusus */
+.fire-glow {
+  width: 100px;
+  height: 100px;
+  background: #f97316;
+  border-radius: 50%;
+  filter: blur(40px);
+  position: absolute;
+  right: 30%;
+  bottom: 30px;
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+.magma-bubble {
+  width: 200px;
+  height: 100px;
+  background: #ef4444;
+  border-radius: 50%;
+  filter: blur(30px);
+  position: absolute;
+  bottom: 0;
+  animation: magmaBubble 4s ease-in-out infinite alternate;
+}
+.delay-1 {
+  animation-delay: 1.5s;
+  width: 300px;
+  background: #ea580c;
+  left: 30%;
+  animation: magmaBubble 4.5s ease-in-out infinite alternate 1.5s;
+}
+
+/* --- EVENT METEOR (CINEMATIC) --- */
+#world-wrapper {
+  transition: transform 0.1s;
+  width: 100%;
+}
+.shake {
+  animation: cameraShake 0.4s infinite;
+}
+@keyframes cameraShake {
+  0% {
+    transform: translate(5px, 5px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-5px, -5px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(-5px, 5px) rotate(1deg);
+  }
+  75% {
+    transform: translate(5px, -5px) rotate(0deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.meteor {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #a3a3a3, #444);
+  border-radius: 50%;
+  top: -20vh;
+  right: -10vw;
+  box-shadow:
+    0 0 30px rgba(255, 120, 0, 0.8),
+    0 0 60px rgba(255, 60, 0, 0.5);
+  transform: rotate(-45deg);
+  opacity: 0;
+  z-index: 100;
+}
+
+.meteor::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 20px;
+  left: -100px;
+  top: 20px;
+  background: linear-gradient(
+    to left,
+    rgba(255, 120, 0, 0.9),
+    rgba(255, 60, 0, 0.6),
+    rgba(255, 0, 0, 0)
+  );
+  filter: blur(8px);
+  border-radius: 50%;
+}
+.meteor.fall {
+  animation: meteorStrike 1s cubic-bezier(0.7, 0, 1, 1) forwards;
+  opacity: 1;
+}
+@keyframes meteorStrike {
+  to {
+    top: 60vh;
+    right: 60vw;
+  }
+}
+
+#flash-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+.flash {
+  animation: whiteout 2s cubic-bezier(0.1, 0.8, 0.1, 1) forwards;
+}
+@keyframes whiteout {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- TATA SURYA (Akhir) --- */
+.space-era {
+  background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+}
+.sun-orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 100px #fef08a,
+    0 0 200px #f59e0b,
+    0 0 400px #ea580c;
+  top: 46%;
+  left: 62%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0.8;
+  animation: spin360 8s linear infinite;
+}
+.pulse-slow {
+  animation: pulse 4s alternate infinite;
+}
+.text-glow {
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+/* === DECORATIVE ANIMATED ELEMENTS === */
+
+/* Digital particles for modern era */
+@keyframes float-particle {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(20px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(0px) scaleY(1);
+  }
+  50% {
+    transform: translateX(5px) scaleY(0.98);
+  }
+}
+
+/* Water ripple effect */
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Knight sword swing animation */
+@keyframes swordSwing {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(60px) rotate(45deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* Knight attack movement - forward and back */
+@keyframes knightAttack {
+  0%,
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+  50% {
+    transform: translateX(40px) scaleX(-1);
+  }
+}
+
+/* Sword clash spark effect */
+@keyframes sparkFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Shield block animation */
+@keyframes shieldBlock {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(-15deg) scale(1.1);
+  }
+}
+
+/* Weapon gleam effect */
+@keyframes weaponGleam {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+  }
+}
+
+/* Glow intensity pulse */
+@keyframes glow-intense {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.6))
+      drop-shadow(0 0 30px rgba(250, 204, 21, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(250, 204, 21, 0.9))
+      drop-shadow(0 0 50px rgba(250, 204, 21, 0.6));
+  }
+}
+
+/* Rotate 360 continuous */
+@keyframes continuous-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover effect enhancement */
+@keyframes hover-lift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* === EARLY EARTH BOILING MAGMA ANIMATIONS === */
+
+/* Magma bubble with intense pulsing */
+@keyframes magmaBubble {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) translateX(0);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translateY(-80px) scale(1.3) translateX(-20px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-120px) scale(0.95) translateX(30px);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translateY(-150px) scale(1.15) translateX(-10px);
+    opacity: 0.7;
+  }
+}
+
+/* Lava wave surface animation */
+@keyframes lavaWave {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  25% {
+    transform: translateY(-8px) scaleY(0.95);
+  }
+  50% {
+    transform: translateY(-15px) scaleY(1.05);
+  }
+  75% {
+    transform: translateY(-5px) scaleY(0.98);
+  }
+}
+
+/* Bursting lava particle */
+@keyframes lavaErupt {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* Heat wave distortion effect */
+@keyframes heatWave {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-40px) scaleX(1.2);
+    opacity: 0.6;
+  }
+}
+
+/* Molten surface glow pulse */
+@keyframes moltenGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 40px rgba(239, 68, 68, 0.6),
+      inset 0 0 60px rgba(249, 115, 22, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 80px rgba(239, 68, 68, 0.9),
+      inset 0 0 100px rgba(249, 115, 22, 0.6);
+  }
+}
+
+/* Bubbling lava crater */
+@keyframes lavaCrater {
+  0%,
+  100% {
+    border-width: 2px;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.4), transparent);
+  }
+  50% {
+    border-width: 4px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.6), transparent);
+  }
+}
+
+/* Molten surface ripple effect */
+@keyframes moltenRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+  .desc {
+    font-size: 1rem;
+  }
+  .content {
+    text-align: center !important;
+    padding: 0 20px !important;
+    margin: 0 auto !important;
+  }
+  .silhouette {
+    font-size: 6rem;
+  }
+  .sun-orb {
+    width: 200px;
+    height: 200px;
+    top: 44%;
+    left: 68%;
+  }
+}
